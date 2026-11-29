@@ -35,7 +35,7 @@
  "geo_banner": "Win Win World",
  "geo_sub": "Comprueba tu país",
  "pl_sub_web": "Suscribirse",
- "pl_web_note": "El pago en el sitio web está en modo de prueba de Stripe. Después de pagar, vuelves aquí. El acceso se desbloquea solo en este dispositivo hasta que se añada la verificación en el servidor.",
+ "pl_web_note": "Después de pagar, vuelves aquí. El acceso se desbloquea solo en este dispositivo hasta que se añada la verificación en el servidor.",
  "pl_unverified": "Desbloqueado en este dispositivo para pruebas. Todavía hace falta la verificación en el servidor (webhook de Stripe) antes de publicar.",
  "pl_web_billed": "Facturado por Stripe. La app nunca ve tu tarjeta.",
  "pl_manage_web": "Para cancelar un plan comprado en el sitio web, usa el enlace de tu recibo de Stripe o escríbenos.",

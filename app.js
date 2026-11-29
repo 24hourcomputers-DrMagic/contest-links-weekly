@@ -1,4 +1,4 @@
-// Contest Links Weekly PWA — all data in localStorage. Paid plan via Google Play Billing in the Android TWA (billing.js), or a Stripe test Payment Link in a plain browser.
+// Contest Links Weekly PWA — all data in localStorage. Paid plan via Google Play Billing in the Android TWA (billing.js), or a live Stripe Payment Link in a plain browser.
 const TODAY=new Date().toISOString().slice(0,10);
 const S=JSON.parse(localStorage.getItem('clw')||'{}');
 S.entries=S.entries||{};S.wins=S.wins||[];S.sub=S.sub||null;S.settings=S.settings||{music:true,region:'All'};{const q=new URLSearchParams(location.search);if(q.get('country')){S.settings.country=q.get('country');S.settings.rg=q.get('region')||'';S.onboarded=1}}S.settings.country=S.settings.country||'CA';S.settings.rg=S.settings.rg||'BC';if(S.settings.musicV2===undefined){S.settings.music=true;S.settings.musicV2=1}

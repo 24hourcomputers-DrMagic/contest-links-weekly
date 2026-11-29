@@ -2,21 +2,21 @@
 // Uses the Digital Goods API + Payment Request API. Subscription product id: monthly_1cad (C$1.00/month base plan, set up in Play Console).
 // Purchases are verified and acknowledged on the server (server/worker-stub.js -> /play/verify), using the Google Play Developer API
 // purchases.subscriptionsv2.get. Unacknowledged purchases are refunded by Google after 3 days, so verify before unlocking.
-// In a normal browser (not the Android TWA), website subscriptions use a Stripe Payment Link in TEST MODE only.
+// In a normal browser (not the Android TWA), website subscriptions use a live Stripe Payment Link.
 // Never show Stripe inside the Android app/TWA — Play policy requires Google Play Billing there.
 // Success returns to the site with ?stripe=success&plan=monthly&session_id={CHECKOUT_SESSION_ID}.
-// Local unlock after return is for testing only; a Stripe webhook / server check is required before going live.
-// Do not switch these links to live keys.
+// Local unlock after return still needs a Stripe webhook / server check to be trustworthy.
+// This URL is the live Payment Link returned by the Stripe API; do not derive it from a test_ link.
 const PLAY='https://play.google.com/billing';
 const SKU='monthly_1cad';
-const STRIPE_TEST=true; // test Payment Links only; do not replace with live buy.stripe.com URLs
+const STRIPE_WEB=true;
 const STRIPE_LINKS={
-  monthly:'https://buy.stripe.com/test_14A7sN9UYfhH8EpeN13Nm02'
+  monthly:'https://buy.stripe.com/9B6bJ31os3yZ3k58oD3Nm06'
 };
 const VERIFY_URL=window.PLAY_VERIFY_URL||''; // set to the deployed Worker origin, e.g. 'https://clw-api.example.workers.dev/play/verify'
 const Billing={
-  SKU,STRIPE_TEST,STRIPE_LINKS,
-  webCheckout(){return this.STRIPE_TEST&&!this.available()&&!this.isPlay()},
+  SKU,STRIPE_WEB,STRIPE_LINKS,
+  webCheckout(){return this.STRIPE_WEB&&!this.available()&&!this.isPlay()},
   stripeUrl(plan){return this.STRIPE_LINKS[plan]||''},
   available(){return 'getDigitalGoodsService' in window && 'PaymentRequest' in window},
   isPlay(){return document.referrer.startsWith('android-app://')||/source=twa/.test(location.search)||sessionStorage.getItem('twa')==='1'},

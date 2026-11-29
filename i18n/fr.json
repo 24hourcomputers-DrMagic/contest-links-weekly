@@ -35,7 +35,7 @@
  "geo_banner": "Win Win World",
  "geo_sub": "Vérifiez votre pays",
  "pl_sub_web": "S'abonner",
- "pl_web_note": "Le paiement sur le site est en mode test Stripe. Après le paiement, vous revenez ici. L'accès est déverrouillé sur cet appareil seulement, jusqu'à l'ajout d'une vérification côté serveur.",
+ "pl_web_note": "Après le paiement, vous revenez ici. L'accès est déverrouillé sur cet appareil seulement, jusqu'à l'ajout d'une vérification côté serveur.",
  "pl_unverified": "Déverrouillé sur cet appareil pour les tests. Une vérification côté serveur (webhook Stripe) est encore nécessaire avant la mise en ligne.",
  "pl_web_billed": "Facturé par Stripe. L'application ne voit jamais votre carte.",
  "pl_manage_web": "Pour résilier un forfait acheté sur le site, utilisez le lien dans votre reçu Stripe ou écrivez-nous.",

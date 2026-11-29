@@ -35,7 +35,7 @@
  "geo_banner": "Win Win World",
  "geo_sub": "Prüfe dein Land",
  "pl_sub_web": "Abonnieren",
- "pl_web_note": "Der Website-Checkout läuft im Stripe-Testmodus. Nach der Zahlung kehrst du hierher zurück. Der Zugang wird nur auf diesem Gerät freigeschaltet, bis die Serverprüfung ergänzt ist.",
+ "pl_web_note": "Nach der Zahlung kehrst du hierher zurück. Der Zugang wird nur auf diesem Gerät freigeschaltet, bis die Serverprüfung ergänzt ist.",
  "pl_unverified": "Auf diesem Gerät zum Testen freigeschaltet. Vor dem Live-Gang ist noch eine Serverprüfung (Stripe-Webhook) nötig.",
  "pl_web_billed": "Abrechnung über Stripe. Die App sieht deine Karte nie.",
  "pl_manage_web": "Ein auf der Website gekauftes Abo kündigst du über den Link in der Stripe-Quittung oder per E-Mail an uns.",

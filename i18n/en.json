@@ -35,7 +35,7 @@
  "geo_banner": "Win Win World",
  "geo_sub": "Check your country",
  "pl_sub_web": "Subscribe",
- "pl_web_note": "Website checkout is in Stripe test mode. After you pay, you return here. Access is unlocked on this device only until server-side verification is added.",
+ "pl_web_note": "After you pay, you return here. Access is unlocked on this device only until server-side verification is added.",
  "pl_unverified": "Unlocked on this device for testing. Server-side verification (Stripe webhook) is still needed before going live.",
  "pl_web_billed": "Billed by Stripe. This app never sees your card.",
  "pl_manage_web": "To cancel a website plan, use the link in your Stripe receipt or email us.",
