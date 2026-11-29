@@ -17,13 +17,12 @@ Install: Chrome/Edge "Install app" icon, or the Android Google Play app (Android
 - Screens: the `V` object in app.js (onboarding, issue, library, track, subscribe, settings).
 - Data is in localStorage key `clw`.
 
-## Payments: Google Play Billing only
-`billing.js` uses the Digital Goods API (`getDigitalGoodsService('https://play.google.com/billing')`) and the Payment Request API (`supportedMethods: 'https://play.google.com/billing'`, `sku: 'monthly_1cad'`).
-- **On load:** `listPurchases()` restores an existing subscription.
-- **After 100 free entries:** the lock screen leads to Plan, then "Subscribe $1/mo with Google Play".
-- **Plain browsers:** show "Subscribe in the Android app".
-- **Server checks:** purchases are verified and acknowledged by `server/worker-stub.js` (`POST /play/verify`). Set `window.PLAY_VERIFY_URL` once it is deployed. Until then, the demo unlocks without server verification. Do not ship that to production.
-- **Stripe:** removed from the in-app path (Play policy). See android/BUILD.md for the Bubblewrap and Play Console setup.
+## Payments: Google Play Billing in the Android app; Stripe test checkout on the website
+`billing.js` still uses the Digital Goods API and Payment Request API for the Play product `monthly_1cad` (C$1/month). This app's origin/main price is C$1/month only; there is no yearly plan in the live product, so this branch does not add one.
+- **Inside the Android TWA** (Digital Goods API available, or `source=twa` / Android referrer): Play Billing is the only payment path. Stripe is never shown, per Play policy.
+- **Plain browsers:** the Plan screen shows a Subscribe button that opens the Stripe test Payment Link for the C$1 monthly plan. After payment, Stripe redirects back to this site with `?stripe=success&plan=monthly&session_id=...`. The app then unlocks the paid plan on this device and shows a clear note that server-side verification is still missing.
+- **Before going live:** deploy a webhook that verifies `checkout.session.completed` / `checkout.session.async_payment_succeeded`, switch the Payment Link to live keys only with an explicit yes, and do not rely on the local unlock. Stripe Tax is configured on the account but this test link does not enable automatic tax; there are no tax registrations yet, so GST/PST is not collected at checkout.
+- **Do not merge this branch or put live keys on the site without that yes.**
 
 ## Deploy
 Any static host. GitHub Pages: push to `main`, Settings > Pages > Deploy from branch `main` / root.

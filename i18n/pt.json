@@ -33,5 +33,11 @@
  "free_used": "participações grátis usadas",
  "rtl_note": "",
  "geo_banner": "Win Win World",
- "geo_sub": "Verifique o seu país"
+ "geo_sub": "Verifique o seu país",
+ "pl_sub_web": "Assinar",
+ "pl_web_note": "O checkout no site está no modo de teste da Stripe. Depois de pagar, você volta para cá. O acesso é liberado só neste aparelho até haver verificação no servidor.",
+ "pl_unverified": "Liberado neste aparelho para testes. Ainda é preciso verificação no servidor (webhook da Stripe) antes de ir ao ar.",
+ "pl_web_billed": "Cobrado pela Stripe. O app nunca vê seu cartão.",
+ "pl_manage_web": "Para cancelar um plano comprado no site, use o link no recibo da Stripe ou envie um e-mail.",
+ "pl_renew_web": "Mais impostos aplicáveis. Renova automaticamente até você cancelar; o acesso dura até o fim do período pago. Suas primeiras 100 participações registradas são grátis, sem cartão e sem upgrade automático."
 }
